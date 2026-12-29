@@ -1,3 +1,3 @@
 import { defineConfig } from 'vite';
 
-export default defineConfig({ base: '/karaoke/' });
+export default defineConfig({ base: '/moussakaraoke/' });

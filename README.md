@@ -2,7 +2,7 @@
 
 Fais deviner une chanson en chantant son air avec un seul mot, celui que la machine t'impose.
 
-**Jouer : https://azakian.github.io/karaoke/**
+**Jouer : https://azakian.github.io/moussakaraoke/**
 
 1. Le chanteur est seul à voir l'écran. Il appuie sur espace ou sur « Lancer ! ».
 2. Il chante l'air de la chanson en remplaçant toutes les paroles par le mot.
