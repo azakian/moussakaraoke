@@ -2,7 +2,7 @@ import type { Song } from './songs.ts';
 
 const EMOJIS = ['🎤', '🎵', '🎶', '🍆', '🥁', '🪩', '🐔', '🎷', '💃', '🕺', '🤪', '🧀'];
 
-const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function songCard(song: Song): HTMLElement {
   const title = document.createElement('strong');

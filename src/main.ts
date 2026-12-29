@@ -1,7 +1,8 @@
 import './style.css';
 import { createBag } from './bag.ts';
-import { rainEmojis, songCard, spinReel, wordCard } from './slot.ts';
+import { prefersReducedMotion, rainEmojis, songCard, spinReel, wordCard } from './slot.ts';
 import { SONGS } from './songs.ts';
+import { playBoing, playFanfare, playSpin } from './sound.ts';
 import { WORDS } from './words.ts';
 
 const find = (selector: string) => document.querySelector<HTMLElement>(selector)!;
@@ -18,6 +19,9 @@ const pick = <T>(items: readonly T[]): T => items[Math.floor(Math.random() * ite
 const decoys = <T>(count: number, items: readonly T[], toCard: (item: T) => HTMLElement) =>
   Array.from({ length: count }, () => toCard(pick(items)));
 
+const SONG_SPIN_MS = 1700;
+const WORD_SPIN_MS = 2800;
+
 let spinning = false;
 
 async function play(): Promise<void> {
@@ -28,14 +32,19 @@ async function play(): Promise<void> {
 
   const song = drawSong();
   const word = drawWord();
+  const animated = !prefersReducedMotion();
+  if (animated) playSpin(WORD_SPIN_MS);
   try {
     await Promise.all([
-      spinReel(songStrip, decoys(18, SONGS, songCard), songCard(song), 1700),
-      spinReel(wordStrip, decoys(30, WORDS, wordCard), wordCard(word), 2800),
+      spinReel(songStrip, decoys(18, SONGS, songCard), songCard(song), SONG_SPIN_MS).then(() => {
+        if (animated) playBoing();
+      }),
+      spinReel(wordStrip, decoys(30, WORDS, wordCard), wordCard(word), WORD_SPIN_MS),
     ]);
     status.textContent = `${song.title}, ${song.artist}. Mot : ${word}`;
     machine.classList.add('won');
     rainEmojis();
+    playFanfare();
   } finally {
     machine.classList.remove('spinning');
     spinning = false;
