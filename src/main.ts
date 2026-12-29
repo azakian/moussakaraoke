@@ -1,8 +1,9 @@
 import './style.css';
 import { createBag } from './bag.ts';
+import { createRound, type Round } from './round.ts';
 import { prefersReducedMotion, rainEmojis, songCard, spinReel, wordCard } from './slot.ts';
 import { SONGS } from './songs.ts';
-import { playBoing, playFanfare, playSpin } from './sound.ts';
+import { playBoing, playBuzzer, playFanfare, playSpin, playTick } from './sound.ts';
 import { WORDS } from './words.ts';
 
 const find = (selector: string) => document.querySelector<HTMLElement>(selector)!;
@@ -11,6 +12,13 @@ const machine = find('#machine');
 const songStrip = find('#song');
 const wordStrip = find('#word');
 const status = find('#status');
+const playButton = find('#play');
+const passButton = find('#pass');
+const passHint = find('#pass-hint');
+const roundLine = find('#round');
+const clock = find('#clock');
+const score = find('#score');
+const durations = document.querySelector<HTMLFieldSetElement>('#durations')!;
 
 const drawSong = createBag(SONGS);
 const drawWord = createBag(WORDS);
@@ -22,11 +30,18 @@ const decoys = <T>(count: number, items: readonly T[], toCard: (item: T) => HTML
 const SONG_SPIN_MS = 1700;
 const WORD_SPIN_MS = 2800;
 
-let spinning = false;
+const URGENT_SECONDS = 5;
+const ROUND_OVER_LOCK_MS = 1000;
+const DURATION_KEY = 'moussakaraoke.duration';
 
-async function play(): Promise<void> {
-  if (spinning) return;
-  spinning = true;
+let phase: 'ready' | 'drawing' | 'singing' | 'over' = 'ready';
+let round: Round | undefined;
+let roundNumber = 0;
+let ticker: number | undefined;
+let lastSecond = 0;
+
+async function draw(): Promise<void> {
+  phase = 'drawing';
   machine.classList.remove('won');
   machine.classList.add('spinning');
 
@@ -47,13 +62,109 @@ async function play(): Promise<void> {
     playFanfare();
   } finally {
     machine.classList.remove('spinning');
-    spinning = false;
+    phase = 'ready';
   }
 }
 
-find('#play').addEventListener('click', play);
+const count = (total: number, noun: string) => `${total} ${noun}${total > 1 ? 's' : ''}`;
+const scoreText = ({ found, passed }: Round) =>
+  `${count(found, 'trouvée')}, ${count(passed, 'passée')}`;
+
+function showRoundControls(active: boolean): void {
+  durations.disabled = active;
+  passButton.hidden = !active;
+  passHint.hidden = !active;
+  clock.hidden = !active;
+}
+
+function refreshClock(current: Round): void {
+  const seconds = Math.ceil(current.remaining(performance.now()) / 1000);
+  clock.textContent = `${seconds} s`;
+  const urgent = seconds <= URGENT_SECONDS;
+  clock.classList.toggle('urgent', urgent);
+  if (urgent && seconds > 0 && seconds !== lastSecond) playTick();
+  lastSecond = seconds;
+}
+
+function startRound(seconds: number): void {
+  round = createRound(seconds * 1000);
+  roundNumber++;
+  lastSecond = seconds;
+  showRoundControls(true);
+  roundLine.hidden = false;
+  playButton.textContent = 'Trouvé !';
+  void singNext(round);
+}
+
+async function singNext(current: Round): Promise<void> {
+  refreshClock(current);
+  score.textContent = scoreText(current);
+  await draw();
+  phase = 'singing';
+  current.resume(performance.now());
+  ticker = window.setInterval(() => {
+    refreshClock(current);
+    if (current.remaining(performance.now()) === 0) endRound(current);
+  }, 100);
+}
+
+function endRound(current: Round): void {
+  clearInterval(ticker);
+  round = undefined;
+  phase = 'over';
+  machine.classList.remove('won');
+  showRoundControls(false);
+  const summary = `Manche ${roundNumber} : ${scoreText(current)}`;
+  score.textContent = summary;
+  status.textContent = `Temps écoulé. ${summary}`;
+  playButton.textContent = 'Manche suivante !';
+  playBuzzer();
+  // Someone hammering "Trouvé" at the buzzer must not start the next round
+  setTimeout(() => (phase = 'ready'), ROUND_OVER_LOCK_MS);
+}
+
+function answer(kind: 'found' | 'passed'): void {
+  if (phase !== 'singing' || !round) return;
+  const now = performance.now();
+  const counted = kind === 'found' ? round.markFound(now) : round.markPassed(now);
+  if (!counted) return;
+  clearInterval(ticker);
+  void singNext(round);
+}
+
+const selectedDuration = () =>
+  Number(durations.querySelector<HTMLInputElement>('input:checked')!.value);
+
+function play(): void {
+  if (round) return answer('found');
+  if (phase !== 'ready') return;
+  const seconds = selectedDuration();
+  if (seconds > 0) startRound(seconds);
+  else void draw();
+}
+
+const savedDuration = localStorage.getItem(DURATION_KEY);
+for (const input of durations.querySelectorAll('input')) {
+  if (input.value === savedDuration) input.checked = true;
+}
+
+durations.addEventListener('change', () => {
+  const seconds = selectedDuration();
+  localStorage.setItem(DURATION_KEY, String(seconds));
+  if (seconds === 0) {
+    roundLine.hidden = true;
+    playButton.textContent = 'Lancer !';
+  }
+});
+
+playButton.addEventListener('click', play);
+passButton.addEventListener('click', () => answer('passed'));
 
 window.addEventListener('keydown', (event) => {
+  if (event.key.toLowerCase() === 'p' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    if (!event.repeat) answer('passed');
+    return;
+  }
   if (event.code !== 'Space') return;
   event.preventDefault();
   if (!event.repeat) play();

@@ -21,8 +21,28 @@
       <div class="reel word" aria-hidden="true">
         <div class="strip" id="word"><div class="card">🍆</div></div>
       </div>
-      <button id="play" type="button">Lancer !</button>
-      <p class="hint">ou appuie sur <kbd>espace</kbd></p>
+      <p id="round" hidden>
+        <span id="clock" role="timer"></span>
+        <span id="score"></span>
+      </p>
+      <div class="actions">
+        <button id="play" type="button">Lancer !</button>
+        <button id="pass" type="button" hidden>Passer</button>
+      </div>
+      <p class="hint">
+        ou appuie sur <kbd>espace</kbd><span id="pass-hint" hidden>, <kbd>P</kbd> pour passer</span>
+      </p>
+      <fieldset id="durations">
+        <legend>Chrono</legend>
+        <label
+          ><input type="radio" name="duration" value="0" autocomplete="off" />Sans chrono</label
+        >
+        <label><input type="radio" name="duration" value="30" autocomplete="off" />30 s</label>
+        <label
+          ><input type="radio" name="duration" value="60" autocomplete="off" checked />60 s</label
+        >
+        <label><input type="radio" name="duration" value="90" autocomplete="off" />90 s</label>
+      </fieldset>
       <p class="sr-only" id="status" role="status"></p>
     </main>
     <script type="module" src="/src/main.ts"></script>

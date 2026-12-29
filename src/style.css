@@ -11,6 +11,10 @@
   margin: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   min-height: 100dvh;
   display: grid;
@@ -81,9 +85,74 @@ h2 {
   font-size: 1.05rem;
 }
 
-button {
+#round {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 1rem;
+  margin-top: 1rem;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+#clock {
+  padding: 0 0.75rem;
+  font-size: 2.25rem;
+  font-variant-numeric: tabular-nums;
+  border-radius: 99rem;
+}
+
+#clock.urgent {
+  color: var(--ink);
+  background: var(--gold);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
   margin-top: 1.75rem;
-  padding: 0.8rem 2.5rem;
+}
+
+#durations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  color: #fff;
+  border: 0;
+}
+
+#durations:disabled {
+  opacity: 0.5;
+}
+
+#durations legend {
+  margin: 0 auto 0.25rem;
+  font-weight: 700;
+}
+
+#durations label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+#durations input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--ink);
+}
+
+button {
+  padding: 0.8rem clamp(1.25rem, 6vw, 2.5rem);
   font: inherit;
   font-size: 1.5rem;
   font-weight: 700;
@@ -93,6 +162,10 @@ button {
   border: 0;
   border-radius: 99rem;
   box-shadow: 0 0.5rem 0 var(--ink);
+}
+
+#pass {
+  background: #fff;
 }
 
 button:active,
@@ -148,6 +221,10 @@ kbd {
     animation: whirl 0.35s linear infinite;
   }
 
+  .urgent {
+    animation: pulse 0.5s ease-in-out infinite alternate;
+  }
+
   .won .mascot {
     animation: sing 0.45s ease-in-out infinite alternate;
   }
@@ -163,6 +240,12 @@ kbd {
   }
   75% {
     transform: translate(-3px, 2px) rotate(-0.4deg);
+  }
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(1.2);
   }
 }
 

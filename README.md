@@ -8,6 +8,14 @@ Fais deviner une chanson en chantant son air avec un seul mot, celui que la mach
 2. Il chante l'air de la chanson en remplaçant toutes les paroles par le mot.
 3. Le premier qui trouve la chanson prend sa place.
 
+## Jouer au chrono
+
+Choisis 30, 60 ou 90 secondes, ou « Sans chrono » pour jouer comme ci-dessus.
+
+1. Le chanteur enchaîne les chansons : espace ou « Trouvé ! » quand le public a deviné, P ou « Passer » pour changer.
+2. Le chrono s'arrête pendant chaque tirage.
+3. À la fin du temps, la machine donne le score de la manche. Passe l'écran au chanteur suivant.
+
 ## Ajouter une chanson ou un mot
 
 Ajoute une ligne dans [`src/songs.ts`](src/songs.ts) ou [`src/words.ts`](src/words.ts). Un push sur `main` met le site à jour.

@@ -62,3 +62,11 @@ export function playFanfare(): void {
     playNote({ from, delay: 0.33, duration: 0.7, volume: 0.08, type: 'sawtooth' }),
   );
 }
+
+export function playTick(): void {
+  playNote({ from: 880, duration: 0.08, volume: 0.15, type: 'square' });
+}
+
+export function playBuzzer(): void {
+  playNote({ from: 220, to: 110, duration: 0.9, volume: 0.25, type: 'sawtooth' });
+}
