@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Fais deviner une chanson en ne chantant qu'un seul mot." />
+    <title>Karaoké Moussaka</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎤</text></svg>"
+    />
+  </head>
+  <body>
+    <main id="machine">
+      <h1><span class="mascot" aria-hidden="true">🐔</span> Karaoké Moussaka</h1>
+      <h2>Chante l'air de</h2>
+      <div class="reel" aria-hidden="true">
+        <div class="strip" id="song"><div class="card">🎵</div></div>
+      </div>
+      <h2>en disant seulement</h2>
+      <div class="reel word" aria-hidden="true">
+        <div class="strip" id="word"><div class="card">🍆</div></div>
+      </div>
+      <button id="play" type="button">Lancer !</button>
+      <p class="hint">ou appuie sur <kbd>espace</kbd></p>
+      <p class="sr-only" id="status" role="status"></p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
