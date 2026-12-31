@@ -14,7 +14,8 @@ Choisis 30, 60 ou 90 secondes, ou « Sans chrono » pour jouer comme ci-dessus.
 
 1. Le chanteur enchaîne les chansons : espace ou « Trouvé ! » quand le public a deviné, P ou « Passer » pour changer.
 2. Le chrono s'arrête pendant chaque tirage.
-3. À la fin du temps, la machine donne le score de la manche. Passe l'écran au chanteur suivant.
+3. À la fin du temps, les chansons trouvées s'ajoutent au total de l'équipe du chanteur. Passe l'écran à l'autre équipe : les 🍆 Aubergines et les 🐔 Poulets chantent à tour de rôle.
+4. « Terminer la partie » annonce l'équipe gagnante et remet les scores à zéro. Pour être équitable, arrête quand les deux équipes ont chanté autant de fois.
 
 ## Ajouter une chanson ou un mot
 
